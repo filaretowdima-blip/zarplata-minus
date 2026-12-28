@@ -1,0 +1,10 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const Core=require("../finance-core.js");
+test("local date formatting does not depend on UTC conversion",()=>{const d=new Date(2026,11,28,0,15);assert.equal(Core.localDateISO(d),"2026-12-28")});
+test("rejects impossible calendar dates",()=>{assert.equal(Core.parseLocalDate("2026-02-30"),null);assert.equal(Core.parseLocalDate("2026-12-28").getDate(),28)});
+test("monthly totals include only selected month and valid transaction kinds",()=>{const rows=[{date:"2026-12-01",kind:"income",amount:2750},{date:"2026-12-02",kind:"expense",amount:455},{date:"2026-11-30",kind:"income",amount:1000},{date:"2026-12-03",kind:"other",amount:99}];assert.deepEqual(Core.summarize(rows,2026,11),{income:2750,expenses:455,balance:2295,count:3,expenseCount:1})});
+test("expense-only month with no income produces negative balance",()=>{assert.equal(Core.summarize([{date:"2026-12-01",kind:"expense",amount:40}],2026,11).balance,-40)});
+test("sort is newest first with date fallback",()=>{const rows=[{id:"a",date:"2026-12-02",created:0},{id:"b",date:"2026-12-03",created:0},{id:"c",date:"2026-12-01",created:5}];assert.deepEqual(Core.sortNewest(rows).map(x=>x.id),["c","b","a"])});
+test("valid backup is normalized without losing extra fields",()=>{const out=Core.validateBackup({currency:"EUR",transactions:[{id:"x",date:"2026-12-28",kind:"expense",amount:"12.5",note:"Food",extra:"kept"}]});assert.equal(out.currency,"EUR");assert.equal(out.transactions[0].amount,12.5);assert.equal(out.transactions[0].extra,"kept")});
+test("invalid amount, kind, date and duplicate IDs are rejected",()=>{for(const item of [{id:"1",date:"2026-12-28",kind:"expense",amount:0},{id:"1",date:"2026-12-28",kind:"other",amount:1},{id:"1",date:"2026-02-30",kind:"expense",amount:1}])assert.throws(()=>Core.validateBackup({transactions:[item]}));assert.throws(()=>Core.validateBackup({transactions:[{id:"x",date:"2026-12-28",kind:"expense",amount:1},{id:"x",date:"2026-12-27",kind:"income",amount:2}]}))});
