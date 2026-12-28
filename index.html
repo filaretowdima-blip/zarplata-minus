@@ -20,7 +20,7 @@
     </header>
 
     <main>
-      <section class="welcome-row"><div><p class="eyebrow">ТВОИ ДЕНЬГИ ПОД КОНТРОЛЕМ</p><h1>Финансы <span class="accent-dot">.</span></h1></div><div class="month-switch"><span id="monthLabel">—</span></div></section>
+      <section class="welcome-row"><div><p class="eyebrow">ТВОИ ДЕНЬГИ ПОД КОНТРОЛЕМ</p><h1>Финансы <span class="accent-dot">.</span></h1></div><div class="month-switch"><button type="button" id="monthPrev" aria-label="Предыдущий месяц">‹</button><span id="monthLabel">—</span><button type="button" id="monthNext" aria-label="Следующий месяц">›</button></div></section>
 
       <section class="hero-card">
         <div class="hero-top"><span class="eyebrow">БАЛАНС ЗА МЕСЯЦ</span><span class="live-status"><i></i> ОБНОВЛЕНО</span></div>
@@ -41,13 +41,13 @@
       </section>
 
       <section class="metric-grid">
-        <article class="metric-card"><span class="metric-icon">▤</span><span class="metric-label">Операций</span><b id="count">0</b><small>за этот месяц</small></article>
+        <article class="metric-card"><span class="metric-icon">▤</span><span class="metric-label">Операций</span><b id="count">0</b><small id="countCaption">за этот месяц</small></article>
         <article class="metric-card"><span class="metric-icon">◷</span><span class="metric-label">Средний расход</span><b id="average">0,00 BYN</b><small>на одну операцию</small></article>
       </section>
 
       <section class="section-block">
         <div class="section-heading"><div><p class="eyebrow">ДВИЖЕНИЕ СРЕДСТВ</p><h2 id="listTitle">Последние операции</h2></div><button class="link-btn" id="showAll">Все операции <span>↗</span></button></div>
-        <div class="filter-row"><button class="filter-chip active" data-filter="all">Все</button><button class="filter-chip" data-filter="income">Доходы</button><button class="filter-chip" data-filter="expense">Расходы</button></div>
+        <div class="filter-row"><button class="filter-chip active" data-filter="all">Все</button><button class="filter-chip" data-filter="income">Доходы</button><button class="filter-chip" data-filter="expense">Расходы</button></div><label class="history-search" id="historySearch" hidden><span>⌕</span><input type="search" placeholder="Поиск по сумме, категории или дате" aria-label="Поиск операций"></label>
         <div class="transaction-list" id="recent"></div>
       </section>
 
@@ -93,5 +93,6 @@
     <button class="primary-btn" type="submit">Распознать и добавить <span>→</span></button>
   </form></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="finance-core.js"></script>
   <script src="app.js"></script>
 </body></html>
