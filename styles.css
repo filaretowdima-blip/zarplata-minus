@@ -154,3 +154,7 @@ input:focus,select:focus,textarea:focus{border-color:#68a984;box-shadow:0 0 0 3p
 .tx-actions button{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;color:#65746a;font-size:13px}
 .tx-actions .tx-delete{color:#b94f45}
 @media(max-width:390px){.tx-actions{gap:2px}.tx-actions button{width:25px;height:27px}.tx-amount{font-size:10px}}
+
+.month-switch{display:flex;align-items:center;gap:8px}
+.month-switch button{width:22px;height:22px;padding:0;border:0;border-radius:7px;background:#f0f4f1;color:#466052;font-size:17px;line-height:1}
+.month-switch button:disabled{opacity:.3;cursor:default}
