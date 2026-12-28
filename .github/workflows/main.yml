@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feature/polished-finance-income-import
+      - fix/finance-data-reliability
   workflow_dispatch:
 
 permissions:
