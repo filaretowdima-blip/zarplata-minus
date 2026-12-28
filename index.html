@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zarplata minus">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Zarplata minus</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Z<span>−</span></div><div><div class="brand-name">ZARPLATA</div><div class="brand-sub">PERSONAL FINANCE</div></div></div>
+      <button class="icon-btn" id="quickAdd" aria-label="Добавить операцию">＋</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">МОИ ФИНАНСЫ <span class="live-dot"></span></div>
+        <div class="hero-label">Итог за месяц</div>
+        <div class="balance" id="balance">0,00 <small>BYN</small></div>
+        <div class="hero-foot"><span>Доходы минус расходы</span><span id="monthLabel"></span></div>
+        <div class="hero-divider"></div>
+        <div class="money-pair">
+          <div><span class="money-caption"><i class="dot income-dot"></i> Доходы</span><strong id="income">0,00 BYN</strong></div>
+          <div><span class="money-caption"><i class="dot expense-dot"></i> Расходы</span><strong id="expenses">0,00 BYN</strong></div>
+        </div>
+      </section>
+
+      <section class="quick-stats">
+        <article class="mini-card"><div class="mini-icon">↗</div><div class="mini-title">Операций</div><div class="mini-value" id="count">0</div></article>
+        <article class="mini-card"><div class="mini-icon">◷</div><div class="mini-title">Средний расход</div><div class="mini-value small-value" id="average">0,00 BYN</div></article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head"><div><div class="section-kicker">АКТИВНОСТЬ</div><h2>Последние операции</h2></div><button class="text-btn" id="showAll">Все <span>↗</span></button></div>
+        <div class="transactions" id="recent"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head"><div><div class="section-kicker">РАСПРЕДЕЛЕНИЕ</div><h2>Куда уходят деньги</h2></div></div>
+        <div class="category-panel" id="categoryPanel"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home"><span>⌂</span>Главная</button>
+      <button class="nav-item" data-tab="history"><span>⇄</span>Операции</button>
+      <button class="nav-item" data-tab="stats"><span>▥</span>Аналитика</button>
+      <button class="nav-item" data-tab="settings"><span>⚙</span>Настройки</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="transactionForm">
+      <div class="modal-head"><div><div class="section-kicker">НОВАЯ ЗАПИСЬ</div><h2>Добавить операцию</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <div class="segmented"><button type="button" class="selected" data-kind="expense">Расход</button><button type="button" data-kind="income">Доход</button></div>
+      <label class="field-label" for="amount">Сумма</label>
+      <div class="amount-input"><input id="amount" inputmode="decimal" placeholder="0,00" required autocomplete="off"><span id="currencyPreview">BYN</span></div>
+      <label class="field-label" for="category">Категория</label>
+      <select id="category"></select>
+      <label class="field-label" for="note">Комментарий <span class="optional">необязательно</span></label>
+      <input id="note" type="text" placeholder="Например, закупка на неделю" maxlength="70">
+      <label class="field-label" for="date">Дата</label>
+      <input id="date" type="date" required>
+      <button class="primary-btn" type="submit">Сохранить операцию <span>→</span></button>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
